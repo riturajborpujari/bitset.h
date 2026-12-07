@@ -40,7 +40,8 @@ int BitsetIsSet(Bitset *set, size_t n)
 	size_t cindex = n / (BITSET_CELL_SIZE_BYTES * 8);
 	if (cindex >= set->ncells) return -1;
 
-	if (set->val[cindex] & (1<<n)) return 1;
+	size_t cn = n % (BITSET_CELL_SIZE_BYTES * 8);
+	if (set->val[cindex] & ((size_t)1<<cn)) return 1;
 	return 0;
 }
 
@@ -50,7 +51,8 @@ int BitsetSet(Bitset *set, size_t n)
 	if (cindex >= set->ncells) {
 		BitsetSize(set, cindex+1);
 	}
-	set->val[cindex] |= 1<<n;
+	size_t cn = n % (BITSET_CELL_SIZE_BYTES * 8);
+	set->val[cindex] |= (size_t)1<<cn;
 	return 1;
 }
 
@@ -60,7 +62,7 @@ int BitsetReset(Bitset *set, size_t n)
 	if (cindex >= set->ncells) {
 		BitsetSize(set, cindex+1);
 	}
-	set->val[cindex] &= ~(1<<n);
+	set->val[cindex] &= ~((size_t)1<<n);
 	return 0;
 }
 
