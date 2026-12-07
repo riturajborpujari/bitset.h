@@ -11,10 +11,11 @@ necessary. `free`ing however is necessary to release acquired memory.
 
 ## Example
 ```c
-    Bitset b = {0};
+	Bitset b = {0};
 	BitsetSet(&b, 156);
 	printf("%d\n", BitsetIsSet(&b, 156)); // prints 1
 	printf("%d\n", BitsetIsSet(&b, 26));  // prints 0
+	BitsetFree(&b);
 ```
 
 ## Operations
