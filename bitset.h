@@ -22,6 +22,10 @@ int BitsetIsSet(Bitset *set, size_t n);
 int BitsetSize(Bitset *set, size_t ncells)
 {
 	set->val = realloc(set->val, ncells * BITSET_CELL_SIZE_BYTES);
+	for (size_t i = set->ncells; i < ncells; ++i) {
+		// Clear newly allocated data
+		set->val[i] = 0;
+	}
 	set->ncells = ncells;
 	return 0;
 }
